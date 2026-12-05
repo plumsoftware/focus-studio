@@ -15,7 +15,7 @@ android {
         minSdk = 24
         targetSdk = 37
         versionCode = providers.gradleProperty("APP_VERSION_CODE").get().toInt()
-        versionName = "1.1.5"
+        versionName = "1.1.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -124,5 +124,5 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
 
     //Yandex Ads
-    implementation("com.yandex.android:mobileads:8.6.0")
+    implementation("com.yandex.android:mobileads:8.7.1")
 }

@@ -72,7 +72,7 @@ fun ChannelsBottomSheet(onDismiss: () -> Unit, onNeverShow: () -> Unit) {
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_channels_announcement),
+                    painter = painterResource(R.drawable.ic_channels_announcement_1),
                     contentDescription = null,
                     modifier = Modifier.size(96.dp),
                     tint = Color.Unspecified

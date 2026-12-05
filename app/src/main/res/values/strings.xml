@@ -178,7 +178,7 @@
     <string name="channels_open_telegram">Открыть канал в Telegram</string>
     <string name="channels_never_show">Больше не показывать</string>
     <string name="channels_link_unavailable">Ссылка на канал пока недоступна</string>
-    <!-- TODO: указать реальные HTTPS-ссылки на каналы Focus Studio. -->
-    <string name="channel_max_url" translatable="false"></string>
-    <string name="channel_telegram_url" translatable="false"></string>
+
+    <string name="channel_max_url" translatable="false">https://max.ru/channel_design_pro</string>
+    <string name="channel_telegram_url" translatable="false">https://t.me/design_u</string>
 </resources>
