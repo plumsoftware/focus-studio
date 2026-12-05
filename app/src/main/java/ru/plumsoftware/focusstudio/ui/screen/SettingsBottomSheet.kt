@@ -1,5 +1,7 @@
 package ru.plumsoftware.focusstudio.ui.screen
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,6 +37,7 @@ fun SettingsBottomSheet(onDismiss: () -> Unit) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp)
                 .padding(bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
@@ -57,6 +60,8 @@ fun SettingsBottomSheet(onDismiss: () -> Unit) {
                     color = Color.White
                 )
             }
+
+            ChannelsSettingsCard()
 
             Row(
                 modifier = Modifier.fillMaxWidth(),

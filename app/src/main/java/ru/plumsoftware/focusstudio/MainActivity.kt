@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
@@ -28,6 +29,7 @@ import androidx.core.net.toUri
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.lifecycle.Lifecycle
@@ -43,6 +45,7 @@ import kotlinx.coroutines.delay
 import ru.plumsoftware.focusstudio.data.AdsConfig
 import ru.plumsoftware.focusstudio.data.AppPrefs
 import ru.plumsoftware.focusstudio.ui.screen.IosPermissionDialog
+import ru.plumsoftware.focusstudio.ui.screen.ChannelsBottomSheet
 import ru.plumsoftware.focusstudio.ui.screen.WelcomeScreen
 import ru.plumsoftware.focusstudio.ui.screen.editor.photo.collage.CollageEditorScreen
 import ru.plumsoftware.focusstudio.ui.screen.editor.photo.screen.PhotoEditorScreen
@@ -68,11 +71,29 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.dark(Color.BLACK),
             navigationBarStyle = SystemBarStyle.dark(Color.BLACK)
         )
+        val launchPromoDue = savedInstanceState == null && AppPrefs.registerChannelLaunch(this)
         setContent {
             var isAdsLoading by remember { mutableStateOf(false) }
             var showPermissionDialog by remember { mutableStateOf(false) }
             val context = LocalContext.current
             val navController = rememberNavController()
+            val backStackEntry by navController.currentBackStackEntryAsState()
+            var launchFlowComplete by remember { mutableStateOf(false) }
+            var launchPromoPending by rememberSaveable { mutableStateOf(launchPromoDue) }
+            var showChannels by rememberSaveable { mutableStateOf(false) }
+
+            LaunchedEffect(launchFlowComplete, backStackEntry?.destination?.route, launchPromoPending, showChannels) {
+                if (!launchFlowComplete || showChannels || AppPrefs.areChannelPromptsHidden(context)) return@LaunchedEffect
+                val route = backStackEntry?.destination?.route ?: return@LaunchedEffect
+                val isEditor = route == "${Routes.PHOTO_EDITOR}/{photoUri}" ||
+                    route == "${Routes.VIDEO_EDITOR}/{videoUri}"
+                val firstEditor = isEditor && !AppPrefs.hasShownFirstEditorChannels(context)
+                if (launchPromoPending || firstEditor) {
+                    launchPromoPending = false
+                    if (firstEditor) AppPrefs.markFirstEditorChannelsShown(context)
+                    showChannels = true
+                }
+            }
 
             // Загружаем App Open только после завершения всех системных запросов разрешений.
             val startLoadingAds: () -> Unit = {
@@ -89,8 +110,8 @@ class MainActivity : ComponentActivity() {
                             isAdsLoading = false
                             appOpenAd.setAdEventListener(object : AppOpenAdEventListener {
                                 override fun onAdClicked() {}
-                                override fun onAdDismissed() {}
-                                override fun onAdFailedToShow(adError: AdError) {}
+                                override fun onAdDismissed() { launchFlowComplete = true }
+                                override fun onAdFailedToShow(adError: AdError) { launchFlowComplete = true }
                                 override fun onAdImpression(impressionData: ImpressionData?) {}
                                 override fun onAdShown() {}
                             })
@@ -100,15 +121,19 @@ class MainActivity : ComponentActivity() {
                                 lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
                             ) {
                                 appOpenAd.show(this@MainActivity)
+                            } else {
+                                launchFlowComplete = true
                             }
                         }
 
                         override fun onAdFailedToLoad(error: AdRequestError) {
                             isAdsLoading = false
+                            launchFlowComplete = true
                         }
                     })
                 } else {
                     AppPrefs.markFirstLaunchComplete(context)
+                    launchFlowComplete = true
                 }
             }
 
@@ -207,6 +232,17 @@ class MainActivity : ComponentActivity() {
                                 }
                             )
                         }
+                    }
+
+                    if (showChannels && launchFlowComplete && !showPermissionDialog) {
+                        ChannelsBottomSheet(
+                            onDismiss = { showChannels = false },
+                            onNeverShow = {
+                                AppPrefs.hideChannelPrompts(context)
+                                launchPromoPending = false
+                                showChannels = false
+                            }
+                        )
                     }
 
                     if (showPermissionDialog) {

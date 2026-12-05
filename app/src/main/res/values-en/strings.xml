@@ -171,4 +171,11 @@
     <string name="collage_hint_gesture">Pinch to zoom, drag to reposition</string>
     <string name="cd_collage_remove">Remove photo</string>
     <string name="cd_collage_replace">Replace photo</string>
+    <string name="channels_title">Our channels</string>
+    <string name="channels_subscribe_title">Subscribe to our channels</string>
+    <string name="channels_description">Follow news, updates and useful content on MAX and Telegram.</string>
+    <string name="channels_open_max">Open channel in MAX</string>
+    <string name="channels_open_telegram">Open channel in Telegram</string>
+    <string name="channels_never_show">Do not show again</string>
+    <string name="channels_link_unavailable">Channel link is not available yet</string>
 </resources>

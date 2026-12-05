@@ -171,4 +171,14 @@
     <string name="collage_hint_gesture">Двумя пальцами — масштаб, перетаскивание — сдвиг</string>
     <string name="cd_collage_remove">Убрать фото</string>
     <string name="cd_collage_replace">Заменить фото</string>
+    <string name="channels_title">Наши каналы</string>
+    <string name="channels_subscribe_title">Подпишитесь на наши каналы</string>
+    <string name="channels_description">Следите за новостями, обновлениями и полезным контентом в MAX и Telegram.</string>
+    <string name="channels_open_max">Открыть канал в MAX</string>
+    <string name="channels_open_telegram">Открыть канал в Telegram</string>
+    <string name="channels_never_show">Больше не показывать</string>
+    <string name="channels_link_unavailable">Ссылка на канал пока недоступна</string>
+    <!-- TODO: указать реальные HTTPS-ссылки на каналы Focus Studio. -->
+    <string name="channel_max_url" translatable="false"></string>
+    <string name="channel_telegram_url" translatable="false"></string>
 </resources>
